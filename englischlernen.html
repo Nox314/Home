@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Pro: Relative Clauses & Pronouns (Klasse 8)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-6 text-center">
+            <h1 class="text-3xl font-bold">🚀 English Grammar: Relative Clauses</h1>
+            <p class="text-indigo-200 mt-1">Klasse 8 – Defining & Non-Defining Relative Clauses & Pronouns</p>
+        </div>
+        <!-- Navigation Tabs -->
+        <nav class="bg-indigo-700 flex justify-center space-x-2 sm:space-x-4 px-4 py-2 text-sm sm:text-base font-medium">
+            <button onclick="switchTab('theory')" id="btn-theory" class="tab-btn px-4 py-2 rounded-lg bg-indigo-800 text-white transition shadow">📚 Theorie</button>
+            <button onclick="switchTab('practice')" id="btn-practice" class="tab-btn px-4 py-2 rounded-lg text-indigo-200 hover:bg-indigo-800 transition">✍️ Übungen</button>
+            <button onclick="switchTab('quiz')" id="btn-quiz" class="tab-btn px-4 py-2 rounded-lg text-indigo-200 hover:bg-indigo-800 transition">🏆 Mini-Quiz</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- THEORIE TAB -->
+        <section id="tab-theory" class="tab-content active space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-indigo-600 mb-4">1. Relative Pronouns (Relativpronomen)</h2>
+                <p class="text-slate-600 mb-4">Relativpronomen verbinden einen Relativsatz mit dem Hauptsatz. Sie beziehen sich auf ein Nomen im Hauptsatz.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200">
+                                <th class="p-3 font-semibold text-slate-700">Pronomen</th>
+                                <th class="p-3 font-semibold text-slate-700">Verwendung für</th>
+                                <th class="p-3 font-semibold text-slate-700">Beispiel</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-600">who</td>
+                                <td class="p-3">Personen (Subjekt oder Objekt)</td>
+                                <td class="p-3 italic">The boy <span class="text-indigo-600 font-semibold">who</span> won the race is my friend.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-600">which</td>
+                                <td class="p-3">Dinge / Tiere</td>
+                                <td class="p-3 italic">The car <span class="text-indigo-600 font-semibold">which</span> is red is fast.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-600">that</td>
+                                <td class="p-3">Personen, Dinge, Tiere (nur in <em>defining</em> Sätzen!)</td>
+                                <td class="p-3 italic">The dog <span class="text-indigo-600 font-semibold">that</span> barks is loud.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-600">whose</td>
+                                <td class="p-3">Besitzanzeigend (essen / deren / dessen)</td>
+                                <td class="p-3 italic">That's the girl <span class="text-indigo-600 font-semibold">whose</span> dog ran away.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-600">where</td>
+                                <td class="p-3">Orte / Plätze</td>
+                                <td class="p-3 italic">This is the house <span class="text-indigo-600 font-semibold">where</span> I was born.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Defining -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">2. Defining Relative Clauses</h3>
+                    <p class="text-slate-600 text-sm mb-4">Geben notwendige Informationen. Ohne diesen Satz wüsste man nicht, wer oder was gemeint ist.</p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                        <li><strong>Keine Kommas!</strong></li>
+                        <li>Man kann <span class="text-indigo-600 font-semibold">that</span> anstelle von <span class="text-indigo-600 font-semibold">who/which</span> benutzen.</li>
+                        <li>Das Pronomen kann oft weggelassen werden, wenn es das <em>Objekt</em> ist (Contact Clause).</li>
+                    </ul>
+                    <div class="mt-4 bg-slate-50 p-3 rounded border border-slate-200 text-sm italic">
+                        "The teacher <strong>who/that</strong> teaches us English is very nice."
+                    </div>
+                </div>
+
+                <!-- Non-Defining -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">3. Non-Defining Relative Clauses</h3>
+                    <p class="text-slate-600 text-sm mb-4">Geben zusätzliche, nicht zwingend notwendige Zusatzinfos. Der Hauptsatz funktioniert auch ohne ihn.</p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                        <li><strong>Wird immer mit Kommas abgetrennt!</strong></li>
+                        <li><span class="text-red-500 font-bold">NIEMALS</span> das Wort <span class="text-indigo-600 font-semibold">that</span> verwenden!</li>
+                        <li>Das Pronomen kann <strong>niemals</strong> weggelassen werden.</li>
+                    </ul>
+                    <div class="mt-4 bg-slate-50 p-3 rounded border border-slate-200 text-sm italic">
+                        "London<strong>, which</strong> is the capital of UK<strong>,</strong> is huge."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÜBUNGEN TAB -->
+        <section id="tab-practice" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-indigo-600 mb-2">Lückentext: Wähle das richtige Pronomen</h2>
+                <p class="text-slate-600 mb-6 text-sm">Wähle jeweils aus dem Dropdown-Menü das passende Relativpronomen aus.</p>
+
+                <div id="exercise-container" class="space-y-4">
+                    <!-- Dynamic exercises injected via JS -->
+                </div>
+
+                <div class="mt-6 flex items-center justify-between">
+                    <button onclick="checkExercises()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-lg shadow transition">Überprüfen</button>
+                    <span id="exercise-score" class="font-bold text-slate-700"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ TAB -->
+        <section id="tab-quiz" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div id="quiz-box">
+                    <div class="flex justify-between items-center mb-4 border-b pb-3">
+                        <h2 class="text-xl font-bold text-indigo-600">Grammatik-Quiz</h2>
+                        <span id="quiz-progress" class="text-sm font-medium text-slate-500">Frage 1 von 5</span>
+                    </div>
+                    <div id="quiz-question-container" class="mb-6">
+                        <!-- Quiz Content -->
+                    </div>
+                    <div id="quiz-options" class="grid gap-3">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+                <div id="quiz-result" class="hidden text-center py-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Quiz beendet! 🎉</h3>
+                    <p id="quiz-score-text" class="text-lg text-slate-600 mb-6"></p>
+                    <button onclick="restartQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 py-2.5 rounded-lg shadow transition">Nochmal spielen</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-8">
+        English Learning App • Klasse 8 Relativsätze & Pronomen
+    </footer>
+
+    <!-- JavaScript Logik -->
+    <script>
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-indigo-800', 'text-white');
+                el.classList.add('text-indigo-200');
+            });
+
+            document.getElementById('tab-' + tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-indigo-800', 'text-white');
+            activeBtn.classList.remove('text-indigo-200');
+        }
+
+        // --- ÜBUNGEN DATEN ---
+        const exercises = [
+            { id: 1, sentence: "The girl ___ won the match is my best friend.", answer: "who", options: ["who", "which", "whose", "where"] },
+            { id: 2, sentence: "This is the computer ___ I bought yesterday.", answer: "which", options: ["who", "which", "where", "whose"] },
+            { id: 3, sentence: "I met a man ___ car was stolen.", answer: "whose", options: ["who", "which", "that", "whose"] },
+            { id: 4, sentence: "The hotel ___ we stayed was amazing.", answer: "where", options: ["who", "which", "that", "where"] },
+            { id: 5, sentence: "My brother, ___ lives in London, is an actor. (Non-defining!)", answer: "who", options: ["who", "that", "which", "where"] }
+        ];
+
+        function loadExercises() {
+            const container = document.getElementById('exercise-container');
+            container.innerHTML = "";
+            exercises.forEach((ex, index) => {
+                let optionsHtml = `<select id="ex-${index}" class="mx-2 border border-slate-300 rounded px-2 py-1 bg-white text-indigo-600 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="">-- wähle --</option>`;
+                ex.options.forEach(opt => {
+                    optionsHtml += `<option value="${opt}">${opt}</option>`;
+                });
+                optionsHtml += `</select>`;
+
+                let parts = ex.sentence.split("___");
+                container.innerHTML += `
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-sm sm:text-base flex flex-wrap items-center justify-between">
+                        <span><strong>${index + 1}.</strong> ${parts[0]} ${optionsHtml} ${parts[1]}</span>
+                        <span id="feedback-${index}" class="text-sm font-semibold ml-2"></span>
+                    </div>`;
+            });
+        }
+
+        function checkExercises() {
+            let correctCount = 0;
+            exercises.forEach((ex, index) => {
+                const select = document.getElementById(`ex-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                if(select.value === ex.answer) {
+                    feedback.textContent = "✅ Richtig!";
+                    feedback.className = "text-sm font-semibold ml-2 text-green-600";
+                    correctCount++;
+                } else {
+                    feedback.textContent = `❌ (Richtig: ${ex.answer})`;
+                    feedback.className = "text-sm font-semibold ml-2 text-red-500";
+                }
+            });
+            document.getElementById('exercise-score').textContent = `Ergebnis: ${correctCount} von ${exercises.length} richtig!`;
+        }
+
+        // --- QUIZ DATEN ---
+        const quizData = [
+            {
+                question: "Welches Pronomen darf in einem 'non-defining relative clause' (mit Komma) NIEMALS verwendet werden?",
+                options: ["who", "which", "that", "whose"],
+                answer: 2
+            },
+            {
+                question: "Wann benutzt man das Relativpronomen 'whose'?",
+                options: ["Für Personen", "Für Orte", "Für den Besitz (wessen / deren)", "Für Tiere"],
+                answer: 2
+            },
+            {
+                question: "Welcher Satz ist grammatikalisch absolut korrekt?",
+                options: [
+                    "My mother, that is a doctor, works hard.",
+                    "My mother, who is a doctor, works hard.",
+                    "My mother which is a doctor works hard.",
+                    "My mother where is a doctor works hard."
+                ],
+                answer: 1
+            },
+            {
+                question: "Was kennzeichnet einen 'defining relative clause'?",
+                options: [
+                    "Er steht immer zwischen zwei Kommas.",
+                    "Er enthält lebenswichtige Informationen und hat keine Kommas.",
+                    "Er wird nur in der gesprochenen Sprache verwendet.",
+                    "Man darf dort niemals 'who' benutzen."
+                ],
+                answer: 1
+            },
+            {
+                question: "Ergänze: 'The town ___ I was born is quite small.'",
+                options: ["which", "who", "where", "that"],
+                answer: 2
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let score = 0;
+
+        function loadQuizQuestion() {
+            const q = quizData[currentQuizIndex];
+            document.getElementById('quiz-progress').textContent = `Frage ${currentQuizIndex + 1} von ${quizData.length}`;
+            document.getElementById('quiz-question-container').innerHTML = `<h3 class="text-lg font-semibold text-slate-800">${q.question}</h3>`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = "";
+            q.options.forEach((opt, idx) => {
+                optionsContainer.innerHTML += `
+                    <button onclick="selectQuizAnswer(${idx})" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 font-medium text-slate-700 transition">
+                        ${opt}
+                    </button>`;
+            });
+        }
+
+        function selectQuizAnswer(selectedIdx) {
+            const q = quizData[currentQuizIndex];
+            if (selectedIdx === q.answer) {
+                score++;
+            }
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+            document.getElementById('quiz-score-text').textContent = `Du hast ${score} von ${quizData.length} Fragen richtig beantwortet!`;
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            document.getElementById('quiz-box').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuizQuestion();
+        }
+
+        // Init beim Laden
+        window.onload = function() {
+            loadExercises();
+            loadQuizQuestion();
+        };
+    </script>
+</body>
+</html>

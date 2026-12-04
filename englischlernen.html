@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Pro: Relative Clauses & Pronouns (Klasse 8)</title>
+    <title>English Pro: Relative Clauses &amp; Pronouns (Klasse 8)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         .disabled-answer { opacity: .72; }
+        #race-canvas { image-rendering: pixelated; }
+        .race-answer:focus-visible, .race-control:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
     </style>
 </head>
 <body class="bg-slate-100 min-h-screen flex flex-col justify-between">
@@ -21,6 +23,7 @@
         <button onclick="switchTab('theory')" id="btn-theory" class="tab-btn px-4 py-2 rounded-lg bg-indigo-800 text-white transition shadow">📚 Theorie</button>
         <button onclick="switchTab('practice')" id="btn-practice" class="tab-btn px-4 py-2 rounded-lg text-indigo-200 hover:bg-indigo-800 transition">✍️ Übungen</button>
         <button onclick="switchTab('quiz')" id="btn-quiz" class="tab-btn px-4 py-2 rounded-lg text-indigo-200 hover:bg-indigo-800 transition">🏆 Quiz</button>
+        <button onclick="switchTab('race')" id="btn-race" class="tab-btn px-4 py-2 rounded-lg text-indigo-200 hover:bg-indigo-800 transition">🏁 Pixel-Rennen</button>
     </nav>
 </header>
 <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
@@ -114,6 +117,52 @@
                 <p id="quiz-score-text" class="text-lg text-slate-600 mb-6"></p>
                 <button id="quiz-reset" onclick="restartQuiz()" class="bg-slate-600 hover:bg-slate-700 text-white font-medium px-6 py-2.5 rounded-lg">Erneut beginnen</button>
             </div>
+        </div>
+    </section>
+
+    <section id="tab-race" class="tab-content space-y-6">
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-xl shadow-lg text-white">
+            <div class="mb-5 text-center">
+                <h2 class="text-2xl font-bold text-lime-300">🏁 Relative Clauses Pixel-Rennen</h2>
+                <p class="text-slate-300 mt-2">Beantworte Fragen an den Checkpoints. Jede richtige Antwort bringt Punkte – Antwortserien geben Bonuspunkte!</p>
+            </div>
+            <div class="mb-3 flex flex-wrap justify-center gap-3 text-center">
+                <div class="min-w-24 rounded-lg bg-slate-800 px-4 py-2"><span class="text-xs uppercase text-slate-400">Punkte</span><div id="race-score" class="text-2xl font-black text-yellow-300" aria-live="polite">0</div></div>
+                <div class="min-w-24 rounded-lg bg-slate-800 px-4 py-2"><span class="text-xs uppercase text-slate-400">Frage</span><div id="race-question-count" class="text-xl font-bold">0 / 8</div></div>
+                <div class="min-w-24 rounded-lg bg-slate-800 px-4 py-2"><span class="text-xs uppercase text-slate-400">Serie</span><div id="race-streak" class="text-xl font-bold text-orange-300">🔥 0</div></div>
+            </div>
+            <div class="relative mx-auto max-w-2xl overflow-hidden rounded-lg border-4 border-slate-700 bg-emerald-950">
+                <canvas id="race-canvas" width="480" height="240" class="block h-auto w-full" role="img" aria-label="Pixel-Rennstrecke und dein Rennwagen"></canvas>
+                <div id="race-start-panel" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 p-5 text-center">
+                    <div class="text-5xl">🏎️</div>
+                    <h3 class="mt-2 text-2xl font-black">Bereit für das Rennen?</h3>
+                    <p class="my-3 max-w-md text-slate-200">Lenke deinen Wagen mit ← → oder A / D. An jedem Checkpoint kommt eine neue Grammatikfrage.</p>
+                    <button id="race-start" class="rounded-lg bg-lime-400 px-6 py-3 font-bold text-slate-950 hover:bg-lime-300">Rennen starten</button>
+                </div>
+                <div id="race-question-panel" class="absolute inset-0 hidden items-center justify-center overflow-y-auto bg-slate-950/95 p-3 sm:p-5">
+                    <div class="w-full max-w-lg rounded-xl border-2 border-indigo-400 bg-slate-900 p-4 sm:p-5">
+                        <p id="race-checkpoint" class="mb-2 text-sm font-bold uppercase tracking-wider text-lime-300"></p>
+                        <h3 id="race-question" class="mb-4 text-lg font-bold"></h3>
+                        <div id="race-options" class="grid gap-2"></div>
+                        <p id="race-feedback" class="mt-3 min-h-6 font-bold" aria-live="polite"></p>
+                    </div>
+                </div>
+                <div id="race-finish-panel" class="absolute inset-0 hidden flex-col items-center justify-center bg-slate-950/95 p-5 text-center">
+                    <div class="text-5xl">🏆</div>
+                    <h3 class="mt-2 text-3xl font-black text-yellow-300">Ziel erreicht!</h3>
+                    <p id="race-final-score" class="my-2 text-xl"></p>
+                    <p id="race-final-message" class="mb-4 text-slate-300"></p>
+                    <button id="race-again" class="rounded-lg bg-indigo-500 px-6 py-3 font-bold hover:bg-indigo-400">Nochmal fahren</button>
+                </div>
+            </div>
+            <div class="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-between gap-3">
+                <p class="text-sm text-slate-300">Steuerung: <kbd class="rounded bg-slate-700 px-2 py-1">←</kbd> <kbd class="rounded bg-slate-700 px-2 py-1">→</kbd> oder A / D</p>
+                <div class="flex gap-2" aria-label="Lenkung">
+                    <button id="race-left" class="race-control rounded-lg bg-slate-700 px-5 py-2 text-xl hover:bg-slate-600" aria-label="Nach links lenken">◀</button>
+                    <button id="race-right" class="race-control rounded-lg bg-slate-700 px-5 py-2 text-xl hover:bg-slate-600" aria-label="Nach rechts lenken">▶</button>
+                </div>
+            </div>
+            <div class="mx-auto mt-3 h-3 max-w-2xl overflow-hidden rounded-full bg-slate-700" aria-label="Rennfortschritt"><div id="race-progress" class="h-full w-0 bg-lime-400 transition-all duration-300"></div></div>
         </div>
     </section>
 </main>
@@ -240,7 +289,76 @@ function loadQuizQuestion(){quizLocked=false;const questions=quizSets[currentSet
 function selectQuizAnswer(selectedIdx){if(quizLocked)return;quizLocked=true;const q=quizSets[currentSet].questions[currentQuizIndex];q.options.forEach((_,idx)=>{const button=document.getElementById(`quiz-option-${idx}`);button.disabled=true;if(idx===q.answer){button.className='w-full text-left p-3 rounded-lg border border-green-500 bg-green-100'}else if(idx===selectedIdx){button.className='w-full text-left p-3 rounded-lg border border-red-500 bg-red-100'}});if(selectedIdx===q.answer)score++;setTimeout(()=>{currentQuizIndex++;if(currentQuizIndex<quizSets[currentSet].questions.length)loadQuizQuestion();else showQuizResult()},700)}
 function showQuizResult(){document.getElementById('quiz-box').classList.add('hidden');document.getElementById('quiz-result').classList.remove('hidden');document.getElementById('quiz-score-text').textContent=`Du hast ${score} von ${quizSets[currentSet].questions.length} Fragen richtig beantwortet!`}
 function restartQuiz(){startQuiz(currentSet)}
-window.onload=function(){loadExercises();loadTyping();loadCommaExercises();startQuiz(0)};
+
+// Pixel-Rennspiel: eigene Fragen und Punktzahl, unabhängig vom normalen Quiz.
+const raceQuestions=[
+ {question:'The girl ___ won the race is my friend.',options:['who','where','whose'],answer:'who'},
+ {question:'This is the book ___ I bought yesterday.',options:['who','which','where'],answer:'which'},
+ {question:'The boy ___ bike was stolen called the police.',options:['who','whose','which'],answer:'whose'},
+ {question:'This is the town ___ my dad was born.',options:['where','whose','who'],answer:'where'},
+ {question:'Which pronoun must not be used in a non-defining relative clause?',options:['who','that','which'],answer:'that'},
+ {question:'My aunt, ___ lives in York, is a doctor.',options:['that','where','who'],answer:'who'},
+ {question:'A defining relative clause usually has…',options:['no commas','two commas','one comma'],answer:'no commas'},
+ {question:'The film ___ we watched was funny. (The pronoun can be omitted.)',options:['whose','that','where'],answer:'that'}
+];
+const raceCanvas=document.getElementById('race-canvas');
+const raceContext=raceCanvas.getContext('2d');
+const raceLaneX=[150,240,330];
+let raceLane=1,racePoints=0,raceStreak=0,raceQuestionIndex=0,raceRoadOffset=0,raceRunning=false,raceWaiting=false,raceFrame=0,raceLastTime=0,raceDistance=0;
+function drawRaceCar(x,y,color){
+    raceContext.fillStyle='#111827';raceContext.fillRect(x-15,y+6,8,20);raceContext.fillRect(x+7,y+6,8,20);
+    raceContext.fillStyle=color;raceContext.fillRect(x-12,y,24,28);raceContext.fillRect(x-8,y-7,16,10);
+    raceContext.fillStyle='#bae6fd';raceContext.fillRect(x-6,y-5,12,6);
+    raceContext.fillStyle='#fde68a';raceContext.fillRect(x-10,y+22,5,3);raceContext.fillRect(x+5,y+22,5,3);
+}
+function drawRaceScene(){
+    const ctx=raceContext;
+    ctx.fillStyle='#166534';ctx.fillRect(0,0,480,240);
+    for(let y=-24;y<260;y+=42){const yy=(y+raceRoadOffset)%282;ctx.fillStyle='#4ade80';ctx.fillRect(34,yy,8,8);ctx.fillRect(430,yy+14,8,8);ctx.fillStyle='#854d0e';ctx.fillRect(55,yy+10,5,20);ctx.fillStyle='#a3e635';ctx.fillRect(49,yy+4,17,12);ctx.fillStyle='#854d0e';ctx.fillRect(408,yy+10,5,20);ctx.fillStyle='#a3e635';ctx.fillRect(402,yy+4,17,12)}
+    ctx.fillStyle='#334155';ctx.fillRect(90,0,300,240);ctx.fillStyle='#f8fafc';ctx.fillRect(98,0,5,240);ctx.fillRect(377,0,5,240);ctx.fillStyle='#cbd5e1';
+    for(let y=-30;y<260;y+=52){const yy=(y+raceRoadOffset*1.4)%292;ctx.fillRect(192,yy,5,26);ctx.fillRect(283,yy,5,26)}
+    drawRaceCar(raceLaneX[0],30+(raceRoadOffset*1.7)%135,'#3b82f6');drawRaceCar(raceLaneX[2],55+(raceRoadOffset*1.25+80)%120,'#f97316');drawRaceCar(raceLaneX[raceLane],184,'#ef4444');
+    ctx.fillStyle='#e2e8f0';ctx.font='bold 12px monospace';ctx.fillText('PIXEL GRAND PRIX',12,20);
+}
+function updateRaceHud(){document.getElementById('race-score').textContent=racePoints;document.getElementById('race-question-count').textContent=`${raceQuestionIndex} / ${raceQuestions.length}`;document.getElementById('race-streak').textContent=`🔥 ${raceStreak}`;document.getElementById('race-progress').style.width=`${raceQuestionIndex/raceQuestions.length*100}%`}
+function animateRace(timestamp){
+    if(!raceRunning)return;
+    const delta=Math.min(timestamp-(raceLastTime||timestamp),40);raceLastTime=timestamp;
+    if(!raceWaiting){raceRoadOffset=(raceRoadOffset+delta*.13)%282;raceDistance+=delta;if(raceDistance>=1800)showRaceQuestion()}
+    drawRaceScene();raceFrame=requestAnimationFrame(animateRace);
+}
+function showRaceQuestion(){
+    if(raceWaiting||raceQuestionIndex>=raceQuestions.length)return;
+    raceWaiting=true;const item=raceQuestions[raceQuestionIndex];
+    document.getElementById('race-checkpoint').textContent=`Checkpoint ${raceQuestionIndex+1} / ${raceQuestions.length}`;
+    document.getElementById('race-question').textContent=item.question;document.getElementById('race-feedback').textContent='';
+    const options=document.getElementById('race-options');options.innerHTML='';
+    item.options.forEach(option=>{const button=document.createElement('button');button.type='button';button.className='race-answer rounded-lg border-2 border-slate-600 bg-slate-800 px-4 py-2 text-left font-bold hover:bg-indigo-700';button.textContent=option;button.addEventListener('click',()=>answerRaceQuestion(option,button));options.appendChild(button)});
+    const panel=document.getElementById('race-question-panel');panel.classList.remove('hidden');panel.classList.add('flex');options.querySelector('button').focus();
+}
+function answerRaceQuestion(choice,selectedButton){
+    const item=raceQuestions[raceQuestionIndex];const buttons=[...document.querySelectorAll('#race-options button')];buttons.forEach(button=>button.disabled=true);
+    const feedback=document.getElementById('race-feedback');
+    if(choice===item.answer){raceStreak++;const earned=100+Math.max(0,raceStreak-1)*25;racePoints+=earned;selectedButton.classList.add('!bg-green-700','!border-green-300');feedback.textContent=`Richtig! +${earned} Punkte 🏎️`;feedback.className='mt-3 min-h-6 font-bold text-green-300'}
+    else{raceStreak=0;selectedButton.classList.add('!bg-red-800','!border-red-300');buttons.find(button=>button.textContent===item.answer)?.classList.add('!bg-green-700','!border-green-300');feedback.textContent=`Leider falsch – richtig ist „${item.answer}“.`;feedback.className='mt-3 min-h-6 font-bold text-orange-300'}
+    raceQuestionIndex++;updateRaceHud();window.setTimeout(()=>{const panel=document.getElementById('race-question-panel');panel.classList.add('hidden');panel.classList.remove('flex');if(raceQuestionIndex>=raceQuestions.length)finishRace();else{raceDistance=0;raceWaiting=false}},1000);
+}
+function startRace(){
+    cancelAnimationFrame(raceFrame);raceLane=1;racePoints=0;raceStreak=0;raceQuestionIndex=0;raceRoadOffset=0;raceDistance=0;raceRunning=true;raceWaiting=false;raceLastTime=0;updateRaceHud();
+    ['race-start-panel','race-finish-panel','race-question-panel'].forEach(id=>{const panel=document.getElementById(id);panel.classList.add('hidden');panel.classList.remove('flex')});drawRaceScene();raceFrame=requestAnimationFrame(animateRace);
+}
+function finishRace(){
+    raceRunning=false;raceWaiting=false;cancelAnimationFrame(raceFrame);document.getElementById('race-final-score').textContent=`Dein Ergebnis: ${racePoints} Punkte`;
+    document.getElementById('race-final-message').textContent=racePoints>=700?'Fantastisch gefahren – deine Grammatik sitzt!':racePoints>=400?'Gute Fahrt! Mit etwas Übung knackst du den Rekord.':'Weiter üben – beim nächsten Rennen sammelst du noch mehr Punkte!';
+    const panel=document.getElementById('race-finish-panel');panel.classList.remove('hidden');panel.classList.add('flex');
+}
+function moveRaceCar(direction){if(raceRunning&&!raceWaiting)raceLane=Math.max(0,Math.min(2,raceLane+direction))}
+document.getElementById('race-start').addEventListener('click',startRace);
+document.getElementById('race-again').addEventListener('click',startRace);
+document.getElementById('race-left').addEventListener('click',()=>moveRaceCar(-1));
+document.getElementById('race-right').addEventListener('click',()=>moveRaceCar(1));
+document.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(event.key))event.preventDefault();if(event.key==='ArrowLeft'||event.key.toLowerCase()==='a')moveRaceCar(-1);if(event.key==='ArrowRight'||event.key.toLowerCase()==='d')moveRaceCar(1)});
+window.onload=function(){loadExercises();loadTyping();loadCommaExercises();startQuiz(0);drawRaceScene()};
 </script>
 </body>
 </html>

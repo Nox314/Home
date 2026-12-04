@@ -101,6 +101,8 @@
             <div class="flex flex-wrap gap-2 mb-5">
                 <button id="quiz-choice-0" onclick="startQuiz(0)" class="rounded-lg px-4 py-2 bg-indigo-600 text-white">Quiz 1: Pronomen</button>
                 <button id="quiz-choice-1" onclick="startQuiz(1)" class="rounded-lg px-4 py-2 bg-slate-100 text-indigo-700">Quiz 2: Kommas &amp; Regeln</button>
+                <button id="quiz-choice-2" onclick="startQuiz(2)" class="rounded-lg px-4 py-2 bg-slate-100 text-indigo-700">Quiz 3: Defining oder nicht?</button>
+                <button id="quiz-choice-3" onclick="startQuiz(3)" class="rounded-lg px-4 py-2 bg-slate-100 text-indigo-700">Quiz 4: Gemischt</button>
             </div>
             <div id="quiz-box">
                 <div class="flex justify-between items-center mb-4 border-b pb-3"><h2 id="quiz-title" class="text-xl font-bold text-indigo-600"></h2><span id="quiz-progress"></span></div>
@@ -125,7 +127,7 @@ function switchTab(tabId) {
     activeBtn.classList.add('bg-indigo-800','text-white'); activeBtn.classList.remove('text-indigo-200');
 }
 
-const pronouns = ['who','which','that','whose','where'];
+const pronouns = ['who','which','that','where','whose'];
 const exercises = [
  {sentence:'The girl ___ won the match is my best friend.',answer:'who'},
  {sentence:'This is the computer ___ I bought yesterday.',answer:'which'},
@@ -138,18 +140,21 @@ const exercises = [
  {sentence:'I like films ___ have a happy ending.',answer:'which'},
  {sentence:'The boy ___ phone rang apologized.',answer:'whose'},
  {sentence:'Our school, ___ was built in 1990, has a new gym.',answer:'which'},
- {sentence:'The book ___ you lent me is excellent.',answer:'that'}
+ {sentence:'The book ___ you lent me is excellent.',answer:'that'},
+ {sentence:'The restaurant ___ serves pizza is near our house.',answer:'that'},
+ {sentence:'Sam, ___ is 14, plays the guitar.',answer:'who'},
+ {sentence:'We visited Germany, ___ has many beautiful castles.',answer:'which'},
+ {sentence:'That is the house ___ my aunt was born.',answer:'where'},
+ {sentence:'The cyclist ___ bike broke down was tired.',answer:'whose'},
+ {sentence:'The museum ___ we visited was closed.',answer:'which'},
+ {sentence:'The teacher ___ teaches science is very strict.',answer:'who'},
+ {sentence:'The laptop ___ is on the desk belongs to Max.',answer:'that'}
 ];
 function loadExercises(){
  document.getElementById('exercise-container').innerHTML=exercises.map((ex,i)=>{const parts=ex.sentence.split('___');return `<label class="block p-3 bg-slate-50 rounded-lg border text-sm"><strong>${i+1}.</strong> ${parts[0]} <select id="ex-${i}" aria-label="Pronomen für Satz ${i+1}" class="mx-1 border rounded px-2 py-1"><option value="">-- wählen --</option>${pronouns.map(p=>`<option value="${p}">${p}</option>`).join('')}</select>${parts[1]} <span id="feedback-${i}" aria-live="polite"></span></label>`}).join('');
 }
-function checkExercises(){
- let correct=0;
- exercises.forEach((ex,i)=>{const select=document.getElementById(`ex-${i}`);const feedback=document.getElementById(`feedback-${i}`);select.disabled=true;if(select.value===ex.answer){feedback.textContent='✅ Richtig!';feedback.className='text-green-600 font-semibold';correct++}else{feedback.textContent=`❌ Richtig: ${ex.answer}`;feedback.className='text-red-600 font-semibold'}});
- document.getElementById('exercise-score').textContent=`Ergebnis: ${correct} von ${exercises.length} richtig.`;
- document.getElementById('exercise-check').classList.add('hidden');document.getElementById('exercise-reset').classList.remove('hidden');
-}
-function resetExercises(){loadExercises();document.getElementById('exercise-score').textContent='';document.getElementById('exercise-check').classList.remove('hidden');document.getElementById('exercise-reset').classList.add('hidden')}
+function checkExercises(){let correct=0;exercises.forEach((ex,i)=>{const select=document.getElementById(`ex-${i}`);const feedback=document.getElementById(`feedback-${i}`);select.disabled=true;if(select.value===ex.answer){feedback.textContent=' ✓ Richtig!';feedback.className='text-green-600 font-semibold';correct++}else{feedback.textContent=` ✗ Richtig: ${ex.answer}`;feedback.className='text-red-600 font-semibold'}});document.getElementById('exercise-score').textContent=`Ergebnis: ${correct} von ${exercises.length} richtig.`;document.getElementById('exercise-check').classList.add('hidden');document.getElementById('exercise-reset').classList.remove('hidden');}
+function resetExercises(){loadExercises();document.getElementById('exercise-score').textContent='';document.getElementById('exercise-check').classList.remove('hidden');document.getElementById('exercise-reset').classList.add('hidden');}
 
 const typingExercises=[
  {before:'The singer ',after:' won the competition is from Canada.',answer:'who'},
@@ -159,10 +164,14 @@ const typingExercises=[
  {before:'My uncle, ',after:' lives in Bristol, is visiting us.',answer:'who'},
  {before:'The cat ',after:' sleeps on the sofa belongs to Mia.',answer:'that',alternatives:['which']},
  {before:'This is the beach ',after:' we learned to surf.',answer:'where'},
- {before:'The woman ',after:' son is in my class is a pilot.',answer:'whose'}
+ {before:'The woman ',after:' son is in my class is a pilot.',answer:'whose'},
+ {before:'The castle, ',after:' we saw from the train, is over 500 years old.',answer:'which'},
+ {before:'The boy ',after:' backpack was stolen went to the office.',answer:'whose'},
+ {before:'The station ',after:' we met is very busy.',answer:'where'},
+ {before:'The band ',after:' played at the festival was fantastic.',answer:'that',alternatives:['which','who']}
 ];
 function loadTyping(){document.getElementById('typing-container').innerHTML=typingExercises.map((ex,i)=>`<label class="block p-3 bg-slate-50 rounded-lg border text-sm"><strong>${i+1}.</strong> ${ex.before}<input id="type-${i}" type="text" autocomplete="off" class="mx-1 w-24 border rounded px-2 py-1" aria-label="Fehlendes Pronomen in Satz ${i+1}">${ex.after}<span id="type-feedback-${i}" class="block mt-1" aria-live="polite"></span></label>`).join('')}
-function checkTyping(){let correct=0;typingExercises.forEach((ex,i)=>{const input=document.getElementById(`type-${i}`);const value=input.value.trim().toLowerCase();const accepted=[ex.answer,...(ex.alternatives||[])];const feedback=document.getElementById(`type-feedback-${i}`);input.disabled=true;if(accepted.includes(value)){feedback.textContent='✅ Richtig!';feedback.className='block mt-1 text-green-600 font-semibold';correct++}else{feedback.textContent=`❌ Richtig: ${accepted.join(' oder ')}`;feedback.className='block mt-1 text-red-600 font-semibold'}});document.getElementById('typing-score').textContent=`Ergebnis: ${correct} von ${typingExercises.length} richtig.`;document.getElementById('typing-check').classList.add('hidden');document.getElementById('typing-reset').classList.remove('hidden')}
+function checkTyping(){let correct=0;typingExercises.forEach((ex,i)=>{const input=document.getElementById(`type-${i}`);const value=input.value.trim().toLowerCase();const accepted=[ex.answer,...(ex.alternatives||[])];const feedback=document.getElementById(`type-feedback-${i}`);input.disabled=true;if(accepted.includes(value)){feedback.textContent='✓ Richtig!';feedback.className='block mt-1 text-green-600 font-semibold';correct++}else{feedback.textContent=`✗ Richtig: ${accepted.join(' oder ')}`;feedback.className='block mt-1 text-red-600 font-semibold'}});document.getElementById('typing-score').textContent=`Ergebnis: ${correct} von ${typingExercises.length} richtig.`;document.getElementById('typing-check').classList.add('hidden');document.getElementById('typing-reset').classList.remove('hidden')}
 function resetTyping(){loadTyping();document.getElementById('typing-score').textContent='';document.getElementById('typing-check').classList.remove('hidden');document.getElementById('typing-reset').classList.add('hidden')}
 
 const commaExercises=[
@@ -172,10 +181,15 @@ const commaExercises=[
  {prompt:'defining: The phone that I bought yesterday is already broken.',answer:'The phone that I bought yesterday is already broken.'},
  {prompt:'non-defining: Mr Brown whose daughter is in my class teaches science.',answer:'Mr Brown, whose daughter is in my class, teaches science.'},
  {prompt:'defining: The house where my grandparents live is very old.',answer:'The house where my grandparents live is very old.'},
- {prompt:'non-defining: Our dog which is quite old still loves long walks.',answer:'Our dog, which is quite old, still loves long walks.'}
+ {prompt:'non-defining: Our dog which is quite old still loves long walks.',answer:'Our dog, which is quite old, still loves long walks.'},
+ {prompt:'non-defining: Berlin which is Germany’s capital is famous for its museums.',answer:'Berlin, which is Germany’s capital, is famous for its museums.'},
+ {prompt:'defining: The students who study hard usually get good grades.',answer:'The students who study hard usually get good grades.'},
+ {prompt:'non-defining: Tom whose parents are doctors wants to become a pilot.',answer:'Tom, whose parents are doctors, wants to become a pilot.'},
+ {prompt:'defining: The chair that is in the kitchen is broken.',answer:'The chair that is in the kitchen is broken.'},
+ {prompt:'non-defining: The Alps which are in Central Europe are very high.',answer:'The Alps, which are in Central Europe, are very high.'}
 ];
 function loadCommaExercises(){document.getElementById('comma-container').innerHTML=commaExercises.map((ex,i)=>`<label class="block p-3 bg-slate-50 rounded-lg border"><span class="block text-sm font-medium mb-2"><strong>${i+1}.</strong> ${ex.prompt}</span><input id="comma-${i}" type="text" autocomplete="off" class="w-full border rounded px-3 py-2" aria-label="Satz ${i+1} mit Kommas"><span id="comma-feedback-${i}" class="block mt-1 text-sm font-semibold" aria-live="polite"></span></label>`).join('')}
-function checkCommas(){let correct=0;commaExercises.forEach((ex,i)=>{const input=document.getElementById(`comma-${i}`);const value=input.value.trim().replace(/\s+/g,' ').toLowerCase();const expected=ex.answer.replace(/\s+/g,' ').toLowerCase();const feedback=document.getElementById(`comma-feedback-${i}`);input.disabled=true;if(value===expected){feedback.textContent='✅ Genau richtig!';feedback.className='block mt-1 text-sm font-semibold text-green-600';correct++}else{feedback.textContent=`❌ Lösung: ${ex.answer}`;feedback.className='block mt-1 text-sm font-semibold text-red-600'}});document.getElementById('comma-score').textContent=`Ergebnis: ${correct} von ${commaExercises.length} richtig.`;document.getElementById('comma-check').classList.add('hidden');document.getElementById('comma-reset').classList.remove('hidden')}
+function checkCommas(){let correct=0;commaExercises.forEach((ex,i)=>{const input=document.getElementById(`comma-${i}`);const value=input.value.trim().replace(/\s+/g,' ').toLowerCase();const expected=ex.answer.replace(/\s+/g,' ').toLowerCase();const feedback=document.getElementById(`comma-feedback-${i}`);input.disabled=true;if(value===expected){feedback.textContent='✓ Genau richtig!';feedback.className='block mt-1 text-sm text-green-600';correct++}else{feedback.textContent=`✗ Lösung: ${ex.answer}`;feedback.className='block mt-1 text-sm text-red-600'}});document.getElementById('comma-score').textContent=`Ergebnis: ${correct} von ${commaExercises.length} richtig.`;document.getElementById('comma-check').classList.add('hidden');document.getElementById('comma-reset').classList.remove('hidden')}
 function resetCommas(){loadCommaExercises();document.getElementById('comma-score').textContent='';document.getElementById('comma-check').classList.remove('hidden');document.getElementById('comma-reset').classList.add('hidden')}
 
 const quizSets=[
@@ -184,14 +198,40 @@ const quizSets=[
   {question:'Wann benutzt man whose?',options:['Für Orte','Für Besitz','Nur für Dinge','Für Zeiten'],answer:1},
   {question:'Welcher Satz ist richtig?',options:['My mother, that is a doctor, works hard.','My mother, who is a doctor, works hard.','My mother which is a doctor works hard.','My mother where is a doctor works hard.'],answer:1},
   {question:'Ergänze: The town ___ I was born is quite small.',options:['which','who','where','whose'],answer:2},
-  {question:'Welches Pronomen bezieht sich auf eine Person?',options:['where','who','which','whose'],answer:1}
+  {question:'Welches Pronomen bezieht sich auf eine Person?',options:['where','who','which','whose'],answer:1},
+  {question:'Welches Pronomen passt zu einem Ort?',options:['who','which','whose','where'],answer:3},
+  {question:'Ergänze: The man ___ daughter is 12 is our neighbour.',options:['who','where','whose','that'],answer:2},
+  {question:'Welches Pronomen passt am besten: The bus ___ arrives at 8 is always full.',options:['which','where','whose','who'],answer:0}
  ]},
  {title:'Quiz 2: Kommas & Regeln',questions:[
   {question:'Wie viele Kommas braucht eine non-defining relative clause mitten im Satz?',options:['Keine','Eins','Zwei','Drei'],answer:2},
-  {question:'Welcher Satz hat die richtige Zeichensetzung?',options:['My dad who is a chef, works at home.','My dad, who is a chef, works at home.','My dad, who is a chef works at home.','My dad who, is a chef, works at home.'],answer:1},
+  {question:'Welcher Satz hat die richtige Zeichensetzung?',options:['My dad who is a chef, works at home.','My dad, who is a chef, works at home.','My dad, who is a chef works at home.','My dad who, is a chef works at home.'],answer:1},
   {question:'Braucht dieser Satz Kommas? “The girl who sits by me is called Emma.”',options:['Ja, zwei Kommas','Ja, ein Komma','Nein, er ist defining','Nur nach “girl”'],answer:2},
   {question:'Welches Wort kann in einer defining relative clause who oder which ersetzen?',options:['where','whose','that','when'],answer:2},
-  {question:'Welcher Satz enthält eine non-defining relative clause?',options:['The car that has a flat tyre is mine.','The teacher who helped me was kind.','My cousin, who lives in Leeds, is a musician.','The house where I grew up is small.'],answer:2}
+  {question:'Welcher Satz enthält eine non-defining relative clause?',options:['The car that has a flat tyre is mine.','The teacher who helped me was kind.','My cousin, who lives in Leeds, is a musician.','The house where I grew up is small.'],answer:2},
+  {question:'Darf man das Pronomen in einer non-defining clause weglassen?',options:['Immer','Nur bei who','Nur bei which','Nein'],answer:3},
+  {question:'Welcher Satz ist richtig?',options:['London which is in England is big.','London, that is in England, is big.','London, which is in England, is big.','London which, is in England, is big.'],answer:2},
+  {question:'Welche clause kann meist ohne Kommas stehen?',options:['Non-defining','Zusätzliche Information','Defining','Beide'],answer:2}
+ ]},
+ {title:'Quiz 3: Defining oder nicht?',questions:[
+  {question:'Ist dieser Satz defining? “The boy who won the race is from Berlin.”',options:['Ja','Nein','Nur mit Kommas','Unmöglich zu sagen'],answer:0},
+  {question:'Ist dieser Satz non-defining? “Our teacher, who is very kind, gave us extra time.”',options:['Ja','Nein','Defining','Er hat kein Pronomen'],answer:0},
+  {question:'Welche Zusatzinformation ist eher non-defining?',options:['The people who live here','My brother, who lives in Rome','The film that won an award','The street where I live'],answer:1},
+  {question:'Ist die relative clause notwendig, um die Person zu identifizieren?',options:['Dann ist sie defining','Dann ist sie immer non-defining','Dann stehen immer Kommas','Dann darf that nicht stehen'],answer:0},
+  {question:'Welcher Satz enthält zusätzliche Information?',options:['The cat that chased the mouse escaped.','The phone that is on the desk is mine.','Sam, who is my cousin, likes football.','The city where I was born is small.'],answer:2},
+  {question:'Welche Information könnte man weglassen, ohne dass der Hauptsatz unvollständig wird?',options:['Zusätzliche Beschreibung','Notwendige Identifikation','Der ganze Hauptsatz','Das Objekt'],answer:0},
+  {question:'Welcher Satz braucht keine Kommas?',options:['My sister, who lives in York, …','London, which is capital, …','The book that I lost …','Mr Black, whose son …'],answer:2},
+  {question:'Welche Clause darf das Pronomen that enthalten?',options:['Nur defining','Nur non-defining','Beide','Keine'],answer:0}
+ ]},
+ {title:'Quiz 4: Gemischt',questions:[
+  {question:'Ergänze: The woman ___ helped me was friendly.',options:['which','where','who','whose'],answer:2},
+  {question:'Ergänze: The beach ___ we met was crowded.',options:['who','where','which','whose'],answer:1},
+  {question:'Ergänze: The girl ___ dog ran away was upset.',options:['which','whose','where','who'],answer:1},
+  {question:'Welcher Satz ist richtig?',options:['The cake, that we ate, was good.','The cake that we ate was good.','The cake, we ate was good.','The cake which, we ate was good.'],answer:1},
+  {question:'Kann ein Objektpronomen in einer defining clause weggelassen werden?',options:['Ja, zum Beispiel “the film we watched”','Nein, nie','Nur in nicht-defining clauses','Nur bei whose'],answer:0},
+  {question:'Welcher Satz ist non-defining?',options:['The boy who is in my class','The shop that is open','My dog, who loves walks','The house where we live'],answer:2},
+  {question:'Ergänze: This is the chair ___ I bought yesterday.',options:['who','whose','which','where'],answer:2},
+  {question:'Welches Pronomen darf nicht nach Kommas stehen?',options:['who','which','whose','that'],answer:3}
  ]}
 ];
 let currentSet=0,currentQuizIndex=0,score=0,quizLocked=false;
